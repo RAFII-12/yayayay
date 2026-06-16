@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Bouquet for You 🌸</title>
+    <style>
+        /* Pengaturan Dasar */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fce4ec; /* Warna latar pastel pink */
+            overflow-x: hidden;
+        }
+
+        /* --- HALAMAN DEPAN (AMPLOP) --- */
+        #intro-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8bbd0, #fce4ec);
+            transition: opacity 1s ease-out;
+            position: fixed;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .open-btn {
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- HALAMAN UTAMA --- */
+        #main-content {
+            display: none; /* Disembunyikan sampai tombol ditekan */
+            padding: 50px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gaya Surat (Letter) */
+        .letter {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .letter h3 { margin-top: 0; color: #880e4f; }
+        
+        /* Spotify Embed */
+        .spotify-container {
+            margin-bottom: 40px;
+        }
+
+        /* Galeri Polaroid */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 40px 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            width: 200px;
+            transition: transform 0.3s;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Efek miring ala polaroid */
+        .polaroid:nth-child(odd) { transform: rotate(-3deg); }
+        .polaroid:nth-child(even) { transform: rotate(4deg); }
+        .polaroid:hover { transform: scale(1.05) rotate(0deg); z-index: 5; position: relative;}
+
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <h1 style="color: #880e4f;">Ada kiriman untukmu... 💌</h1>
+        <button class="open-btn" onclick="bukaHadiah()">Buka Amplop</button>
+    </div>
+
+    <div id="main-content">
+        
+        <div class="letter">
+            <h3>From: Aku</h3>
+            <h3>For: Kamu</h3>
+            <p>Halo sayang,</p>
+            <p>Walaupun jarak memisahkan kita, aku harap kamu terus tumbuh melalui setiap pengalaman dan menemukan kebahagiaan. Semoga hari-harimu dipenuhi kedamaian dan kesuksesan.</p>
+            <p>Miss you so much! 🌸</p>
+        </div>
+
+        <div class="spotify-container">
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/2Ch7LmS7r2Gy2kc64wv3z4?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <h2 style="color: #880e4f;">Our Memories 📸</h2>
+        <div class="gallery">
+            <div class="polaroid">
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a8319d40?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Foto 1">
+            </div>
+            <div class="polaroid">
+                <img src="https://images.unsplash.com/photo-1520690214124-2405c5217036?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Foto 2">
+            </div>
+            <div class="polaroid">
+                <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Foto 3">
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function bukaHadiah() {
+            const intro = document.getElementById('intro-screen');
+            const mainContent = document.getElementById('main-content');
+
+            // Bikin layar awal memudar
+            intro.style.opacity = '0';
+
+            // Tunggu 1 detik sampai memudar selesai, lalu tampilkan isi utama
+            setTimeout(() => {
+                intro.style.display = 'none';
+                mainContent.style.display = 'block';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
